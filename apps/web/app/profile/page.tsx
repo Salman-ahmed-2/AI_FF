@@ -364,7 +364,12 @@ export default function ProfilePage() {
           Upload a PDF or DOCX resume (max 5 MB). We&apos;ll pre-fill the fields below — review and
           edit anything before saving, nothing is kept until you save.
         </p>
-        <input type="file" accept=".pdf,.docx" onChange={handleResumeUpload} />
+        <input
+          type="file"
+          accept=".pdf,.docx"
+          onChange={handleResumeUpload}
+          className="text-sm text-gray-600 file:mr-3 file:cursor-pointer file:rounded-md file:border file:border-gray-300 file:px-4 file:py-1.5 file:text-gray-900 hover:file:bg-gray-50"
+        />
       </section>
 
       <section className="flex flex-col gap-3">
