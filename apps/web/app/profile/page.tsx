@@ -272,7 +272,7 @@ export default function ProfilePage() {
         <h1 className="text-2xl font-semibold">Your profile</h1>
         {verification &&
           (verification.verification_level === "liveness_verified" ? (
-            <span className="rounded bg-green-100 px-2 py-0.5 text-xs text-green-700">
+            <span className="rounded-sm bg-green-100 px-2 py-0.5 text-xs text-green-700">
               Verified
             </span>
           ) : (
@@ -281,7 +281,7 @@ export default function ProfilePage() {
             </Link>
           ))}
         {verification?.institution_verified && (
-          <span className="rounded bg-green-100 px-2 py-0.5 text-xs text-green-700">
+          <span className="rounded-sm bg-green-100 px-2 py-0.5 text-xs text-green-700">
             Student verified
           </span>
         )}
@@ -291,7 +291,7 @@ export default function ProfilePage() {
         <section className="flex flex-col gap-3 rounded-md border border-gray-200 p-4">
           <h2 className="text-lg font-medium">Student verification</h2>
           {verification.institution_verified ? (
-            <span className="self-start rounded bg-green-100 px-2 py-0.5 text-xs text-green-700">
+            <span className="self-start rounded-sm bg-green-100 px-2 py-0.5 text-xs text-green-700">
               Student verified
             </span>
           ) : institutionStep === "email" ? (

@@ -40,7 +40,7 @@ const STATUS_STYLES: Record<AbuseCaseStatus, string> = {
 
 function StatusBadge({ status }: { status: AbuseCaseStatus }) {
   return (
-    <span className={`rounded px-2 py-0.5 text-xs font-medium ${STATUS_STYLES[status]}`}>
+    <span className={`rounded-sm px-2 py-0.5 text-xs font-medium ${STATUS_STYLES[status]}`}>
       {status}
     </span>
   );
@@ -210,7 +210,7 @@ function InstitutionDomains() {
             <div className="flex items-center gap-2">
               <span className="text-sm font-medium">{domain.domain}</span>
               {!domain.enabled && (
-                <span className="rounded bg-gray-100 px-2 py-0.5 text-xs text-gray-600">
+                <span className="rounded-sm bg-gray-100 px-2 py-0.5 text-xs text-gray-600">
                   disabled
                 </span>
               )}
