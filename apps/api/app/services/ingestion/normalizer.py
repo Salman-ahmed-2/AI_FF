@@ -114,8 +114,15 @@ async def extract_skill_mentions(db: AsyncSession, description_text: str, limit:
     normalised_text = f" {normalise_text(description_text)} "
     matches = []
     for skill in all_skills:
-        candidates = [skill.canonical_name, *skill.aliases]
-        if any(f" {normalise_text(c)} " in normalised_text for c in candidates if c):
+        # Normalisation loses the punctuation that distinguishes R&D and Go-to-market.
+        if skill.match_case:
+            pattern = rf"(?<![\w&-]){re.escape(skill.canonical_name)}(?![\w&-])"
+            exact_match = re.search(pattern, description_text) is not None
+            candidates = skill.aliases
+        else:
+            exact_match = False
+            candidates = [skill.canonical_name, *skill.aliases]
+        if exact_match or any(f" {normalise_text(c)} " in normalised_text for c in candidates if c):
             matches.append(skill)
         if len(matches) >= limit:
             break
