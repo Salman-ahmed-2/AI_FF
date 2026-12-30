@@ -14,7 +14,7 @@ const BUCKET_STYLES: Record<MatchBucket, string> = {
 
 export function BucketBadge({ bucket, score }: { bucket: MatchBucket; score: number }) {
   return (
-    <span className={`rounded px-2 py-0.5 text-xs font-medium ${BUCKET_STYLES[bucket]}`}>
+    <span className={`rounded-sm px-2 py-0.5 text-xs font-medium ${BUCKET_STYLES[bucket]}`}>
       {Math.round(score)}% · {bucket}
     </span>
   );
