@@ -166,7 +166,7 @@ export default function JobsPage() {
                     <div className="flex items-center gap-2">
                       <h2 className="font-medium">{item.job.title}</h2>
                       {item.is_new && (
-                        <span className="rounded bg-purple-100 px-1.5 py-0.5 text-xs text-purple-700">
+                        <span className="rounded-sm bg-purple-100 px-1.5 py-0.5 text-xs text-purple-700">
                           new
                         </span>
                       )}

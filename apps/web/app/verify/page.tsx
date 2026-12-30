@@ -299,7 +299,7 @@ export default function VerifyPage() {
           {result.status === "verified" && (
             <div className="rounded-md border border-green-200 bg-green-50 p-4 flex flex-col gap-2">
               <div>
-                <span className="rounded bg-green-100 px-2 py-0.5 text-xs text-green-700">
+                <span className="rounded-sm bg-green-100 px-2 py-0.5 text-xs text-green-700">
                   Verified
                 </span>
               </div>
