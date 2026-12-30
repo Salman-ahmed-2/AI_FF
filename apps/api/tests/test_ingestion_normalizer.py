@@ -85,3 +85,23 @@ async def test_extract_skill_mentions_matches_canonical_taxonomy_only(db_session
 
     assert "Python" in matched_names
     assert "Obscure Tool" not in matched_names  # pending skills aren't matched into JDs
+
+
+async def test_job_skill_mentions_distinguish_prose_from_skill_names(db_session):
+    from app.db.seed import seed_skills
+
+    await seed_skills(db_session)
+    await db_session.flush()
+
+    async def mentions(text):
+        return {skill.canonical_name for skill in await extract_skill_mentions(db_session, text)}
+
+    ambiguous = {"Go", "R", "Excel"}
+    for prose in ("go-to-market", "Go-to-market", "go after new accounts", "R&D", "you'll excel at"):
+        assert not ambiguous.intersection(await mentions(prose)), prose
+
+    assert "Go" in await mentions("Experience with Go or Rust")
+    assert "Go" in await mentions("Golang")
+    assert {"R", "Python"} <= await mentions("R and python")
+    assert "Excel" in await mentions("Advanced Excel")
+    assert "Excel" in await mentions("microsoft excel")
